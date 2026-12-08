@@ -1,0 +1,130 @@
+{
+ "game": "apexf1.html",
+ "name": "Apex F1 Racing",
+ "seconds": 60,
+ "gameSecondsReached": 44.1,
+ "wallSeconds": 77.3,
+ "at": "2026-12-08T19:37:16.622Z",
+ "samples": 3,
+ "video": "video.webm",
+ "frames": [
+  "t10.jpg",
+  "t20.jpg"
+ ],
+ "hook": {
+  "camera": true,
+  "speed": false
+ },
+ "camera": {
+  "distance": {
+   "min": 15.39,
+   "mean": 17.71,
+   "max": 20.02
+  },
+  "height": {
+   "min": 3.34,
+   "mean": 3.36,
+   "max": 3.38
+  },
+  "aimErrorDeg": {
+   "min": 3.64,
+   "mean": 4.19,
+   "max": 4.73
+  },
+  "followLagMetresPerMps": null
+ },
+ "playerOnScreenPct": 100,
+ "speed": null,
+ "metresMoved": null,
+ "moments": [
+  {
+   "at": 24.5,
+   "words": "LAP #/# LEADER clean air TIRE"
+  }
+ ],
+ "momentCount": 1,
+ "humanLog": {
+  "steer": 0,
+  "brake": 0,
+  "nitro": 0,
+  "drift": 0,
+  "lapses": 0
+ },
+ "camDebug": [
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  }
+ ],
+ "endedWithResultWords": true,
+ "fpsAtEnd": 1,
+ "scriptErrors": []
+}
