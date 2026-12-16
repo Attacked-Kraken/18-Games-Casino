@@ -376,6 +376,7 @@ export default [
     ask: 'Game does not start',
     async test(page, h) {
       /* Dec 16 2026: QUICK RACE opens the circuit and team screens first (since Nov), so walk the real way to the start */
+      await page.goto(page.url().split('?')[0].split('#')[0], { waitUntil: 'load' }).catch(() => {}); await h.wait(6000); /* a fresh menu - earlier tests leave a finished race on screen (the robot read mode=finished) */
       await h.press('#quickBtn'); await h.wait(1200);
       await h.press('#toTeamBtn'); await h.wait(1200);
       await h.press('#startBtn');
