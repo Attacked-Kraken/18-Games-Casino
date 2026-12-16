@@ -376,23 +376,15 @@ export default [
     ask: 'Game does not start',
     async test(page, h) {
       /* Dec 16 2026: QUICK RACE opens the circuit and team screens first (since Nov), so walk the real way to the start */
-      await page.goto(page.url().split('?')[0].split('#')[0], { waitUntil: 'load' }).catch(() => {}); await h.wait(6000); /* a fresh menu - earlier tests leave a finished race on screen (the robot read mode=finished) */
-      await h.press('#quickBtn'); await h.wait(1200);
-      await h.press('#toTeamBtn'); await h.wait(1200);
-      await h.press('#startBtn');
-      await h.wait(5000);
-      const state = await h.eval(() => {
-        const t = window.__test;
-        if (!t) return { error: 'no __test' };
-        const r = t.race();
-        const canvas = document.querySelector('canvas');
-        return { mode: r.mode, hasCanvas: !!canvas };
-      });
-      if (state.error) return state.error;
+      await page.goto(page.url().split('?')[0].split('#')[0], { waitUntil: 'load' }).catch(() => {}); /* a fresh menu - earlier tests leave a finished race on screen (the robot read mode=finished) */
+      /* the robot's page is slow: wait for the menu, then press each button in the page itself (a forced tap at a spot can land on a loading cover - the robot read mode=menu) */
+      const ready = await h.poll(() => h.eval(() => !!(window.__test && document.getElementById('quickBtn') && document.getElementById('quickBtn').offsetParent)), (v) => v === true, 30000, 500);
+      if (!ready) return 'menu never appeared';
+      for (const id of ['quickBtn', 'toTeamBtn', 'startBtn']) { await h.eval((i) => { const e = document.getElementById(i); if (e) e.click(); return !!e; }, id); await h.wait(1500); }
+      const ok = await h.poll(() => h.eval(() => window.__test.race().mode), (m) => ['race', 'lights', 'quali'].includes(m), 25000, 500);
+      const state = await h.eval(() => ({ mode: window.__test.race().mode, hasCanvas: !!document.querySelector('canvas') }));
       if (!state.hasCanvas) return 'no canvas element found';
-      if (!['race','lights','quali'].includes(state.mode)) {
-        return `game did not start (mode=${state.mode})`;
-      }
+      if (!ok) return `game did not start (mode=${state.mode})`;
       return true;
     },
   },
