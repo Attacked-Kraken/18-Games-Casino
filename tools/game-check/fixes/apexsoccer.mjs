@@ -76,7 +76,11 @@ export default [
         return true;
       });
       if (setup !== true) return setup;
-      await h.wait(4000);
+      // Dec 16 2026: the carrier is 17 m out and shoots at once; keep the Sharks attack going for 4 game-seconds so the check measures marking, not the keeper's save
+      await h.eval(() => { const S = window.__sc, B = S.ball, G = S.G, c = S.teams[1].players[4];
+        for (let i = 0; i < 240; i++) { if (S.sim) S.sim(1 / 60); c.pos.set(-35, 0, 4); c.vel.set(0, 0, 0); B.pos.set(-35.8, 0.11, 4); B.vel.set(0, 0, 0); B.owner = c; B.intended = null; G.st = 'play'; c.thinkT = 0.3; }
+        return true; }).catch(() => null);
+      await h.wait(150);
       return h.eval(() => {
         const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; if (typeof S === 'string') return S;
         const sharks = S.teams[1], comets = S.teams[0], out = [];
@@ -124,7 +128,7 @@ export default [
       const arm = () => {
         const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; if (typeof S === 'string') return S;
         const B = S.ball, G = S.G, sharks = S.teams[1];
-        if (G.st === 'goal' || G.st === 'restart') return 'wait';
+        if (G.st === 'goal' || G.st === 'restart') { G.st = 'play'; B.owner = null; S._looseT = 1; } // Dec 16 2026: a goal or restart ends the spell - start the next one at once
         if (B.owner) { S._looseT = 0; if (B.owner.team === sharks) return 'armed'; }
         else { // a pass is in flight: let the receiver collect it before re-arming
           S._looseT = S._looseT || Date.now();
@@ -139,7 +143,7 @@ export default [
       await h.eval(arm);
       let last = 0;
       for (let i = 0; i < 16; i++) {
-        await h.wait(1000);
+        await h.eval((x) => (window.__sc && window.__sc.sim ? window.__sc.sim(x) : null), 1000 / 1000).catch(() => null); await h.wait(150);
         last = await h.eval(() => { const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; return typeof S === 'string' ? { err: S } : { p: S.stats.passes }; });
         if (last.err) return last.err;
         if (last.p >= 3) return true;
@@ -164,15 +168,12 @@ export default [
         return true;
       });
       if (setupA !== true) return setupA;
-      for (let i = 0; i < 5; i++) { // keep the spell alive: if the spell breaks, the same midfielder retakes it at +30
-        await h.wait(1000);
-        await h.eval(() => { const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; if (typeof S === 'string') return;
-          const B = S.ball, G = S.G, comets = S.teams[0];
-          if (G.st === 'play' && (!B.owner || B.owner.team !== comets)) {
-            const carrier = comets.players.find((p) => p.role === 'MID' && p !== S.H.player) || comets.players[4];
-            carrier.pos.set(30, 0, 0); carrier.vel.set(0, 0, 0);
-            B.pos.set(30.8, 0.11, 0); B.vel.set(0, 0, 0); B.owner = carrier; B.intended = null; B.noPickup = 0; } });
-      }
+      // Dec 16 2026: keep the Comets spell alive in game time, frame by frame (the carrier is 22 m out and shoots at once)
+      await h.eval(() => { const S = window.__sc, B = S.ball, G = S.G, comets = S.teams[0];
+        const c = comets.players.find((p) => p.role === 'MID' && p !== S.H.player) || comets.players[4];
+        for (let i = 0; i < 300; i++) { if (S.sim) S.sim(1 / 60); c.pos.set(30, 0, 0); c.vel.set(0, 0, 0); B.pos.set(30.8, 0.11, 0); B.vel.set(0, 0, 0); B.owner = c; B.intended = null; G.st = 'play'; c.thinkT = 0.3; }
+        return true; }).catch(() => null);
+      await h.wait(150);
       const a = await h.eval(() => {
         const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; if (typeof S === 'string') return S;
         const out0 = S.teams[0].players.filter((p) => p.role !== 'GK');
@@ -194,15 +195,11 @@ export default [
         return true;
       });
       if (setupB !== true) return setupB;
-      for (let i = 0; i < 5; i++) { // keep the spell alive: if the spell breaks, the same midfielder retakes it at -35
-        await h.wait(1000);
-        await h.eval(() => { const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; if (typeof S === 'string') return;
-          const B = S.ball, G = S.G, sharks = S.teams[1];
-          if (G.st === 'play' && (!B.owner || B.owner.team !== sharks || B.pos.x < -44)) {
-            const carrier = sharks.players[4];
-            carrier.pos.set(-35, 0, 3); carrier.vel.set(0, 0, 0); carrier.face = Math.PI;
-            B.pos.set(-35.8, 0.11, 3); B.vel.set(0, 0, 0); B.owner = carrier; B.intended = null; B.noPickup = 0; } });
-      }
+      // Dec 16 2026: keep the Sharks spell alive in game time (the carrier shoots at once from 17 m; a save or goal would end the defending phase)
+      await h.eval(() => { const S = window.__sc, B = S.ball, G = S.G, c = S.teams[1].players[4];
+        for (let i = 0; i < 300; i++) { if (S.sim) S.sim(1 / 60); c.pos.set(-35, 0, 3); c.vel.set(0, 0, 0); B.pos.set(-35.8, 0.11, 3); B.vel.set(0, 0, 0); B.owner = c; B.intended = null; G.st = 'play'; c.thinkT = 0.3; }
+        return true; }).catch(() => null);
+      await h.wait(150);
       return h.eval(() => {
         const S = (window.__sc && window.__sc.players && window.__sc.ball) ? window.__sc : 'game hooks missing (window.__sc)'; if (typeof S === 'string') return S;
         const B = S.ball;
