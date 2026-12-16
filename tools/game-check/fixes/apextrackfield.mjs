@@ -3920,7 +3920,7 @@ async test(page, h) {
         }
         return { state: e.done ? 'done' : 'going' };
       };
-      for (let att = 1; att <= 4; att++) {
+      for (let att = 1; att <= 2; att++) { /* Dec 16 2026: 4 finals took over the robot's 60 s test limit; 2 still prove it */
         await h.eval((s) => { localStorage.setItem('tfapex_career', JSON.stringify(s)); location.reload(); return true; }, SAVE).catch(() => {});
         await waitMenu();
         const entered = await h.eval(() => { const b = document.getElementById('bCareer'); if (!b) return false; b.click(); return true; }).catch(() => false);
@@ -4100,7 +4100,7 @@ async test(page, h) {
       await h.eval(() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) {} location.reload(); return true; }).catch(() => {});
       await h.wait(1500);
       await waitMenu();
-      for (let entry = 1; entry <= 6; entry++) {
+      for (let entry = 1; entry <= 2; entry++) { /* Dec 16 2026: 6 tournaments took over the robot's 60 s test limit */
         const entered = await h.eval(() => { const b = document.getElementById('bTourn'); if (!b) return false; b.click(); return true; }).catch(() => false);
         if (!entered) return 'could not open tournament (entry ' + entry + ', F-T-005)';
         await h.wait(900);

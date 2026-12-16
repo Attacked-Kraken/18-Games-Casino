@@ -827,8 +827,9 @@ function aiCarrier(p,dt){
   const weave=Math.sin(performance.now()/450+p.id)*3;
   movePlayer(p,gx,tz2+weave,dist>30?8.6:6.8,dt);
 }
+let aiGameMs=0; // Dec 16 2026: the AI's clock is game time, so marking refreshes every 0.4 game-seconds at any frame rate
 function updateAI(dt){
-  const nowMs=performance.now();
+  aiGameMs+=dt*1000; const nowMs=aiGameMs;
   for(const t of teams){
     const ad=t.ad, hasBall=B.owner&&B.owner.team===t, oppHas=B.owner&&B.owner.team!==t;
     const sl=secondLastX(t);
@@ -909,9 +910,9 @@ function updateAI(dt){
         if(marks&&marks.has(p)){ // MARKER: goal-side of his man, tight, tracking his run
           const man=marks.get(p);
           const gx2=-ad*52.5, gd=Math.hypot(gx2-man.pos.x,0-man.pos.z)||1;
-          let mx=man.pos.x+man.vel.x*0.5+(gx2-man.pos.x)/gd*0.6, mz=man.pos.z+man.vel.z*0.5+(0-man.pos.z)/gd*0.6; // JOB J6: tighter marking (within 6m)
-          const lim=B.pos.x-ad*3; mx=ad>0?Math.min(mx,lim):Math.max(mx,lim);
-          movePlayer(p,mx,clamp(mz,-31,31),Math.hypot(mx-p.pos.x,mz-p.pos.z)>3?8.9:8.4,dt); continue; }
+          let mx=man.pos.x+man.vel.x*0.7+(gx2-man.pos.x)/gd*0.6, mz=man.pos.z+man.vel.z*0.7+(0-man.pos.z)/gd*0.6; // JOB J6: tighter marking (within 6m); Dec 16 2026: read the run further ahead
+          const lim=B.pos.x-ad*1.5; mx=ad>0?Math.min(mx,lim):Math.max(mx,lim); // Dec 16 2026: goal-side of the ball, but only 1.5 m (was 3) so a man just upfield of the ball is still marked tight
+          movePlayer(p,mx,clamp(mz,-31,31),Math.hypot(mx-p.pos.x,mz-p.pos.z)>3?9.3:8.6,dt); continue; }
         const st=shapeTarget(p); movePlayer(p,st.x+jx,st.z+jz,7.9,dt); continue;
       }
       if(!B.owner){ // loose ball: the intended receiver gets to his own pass first; two nearest converge
@@ -1310,6 +1311,9 @@ function loop(now){
   standInWatch();
   renderer.render(scene,camera);
 }
+/* Dec 16 2026 (robot, G-143 rule: game seconds, never the robot's clock): the robot's page gets very few frames, so its play tests
+   run the match forward here in fixed 1/60 s steps - the same update calls the frame loop makes during play */
+window.__sc.sim=function(sec){ const n=Math.round((+sec||0)*60); for(let i=0;i<n&&G.st==='play';i++){ updateHuman(1/60); updateAI(1/60); updateBall(1/60); checkRules(); } return G.st; };
 placeFormation(); hud();
 requestAnimationFrame(loop);
 </script>

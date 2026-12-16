@@ -99,7 +99,7 @@ font-weight:800;letter-spacing:1px;color:#ffd34d;text-align:center;margin:10px 0
 .okmsg{color:#7dff9b;font-size:14px;font-weight:700;margin:6px 0;min-height:20px}
 .resmark{font-size:40px;font-weight:900;color:#fff;text-align:center;margin:6px 0}
 .respts{font-size:20px;font-weight:800;color:#ffd34d;text-align:center;margin-bottom:6px}
-#results .panel{padding:14px 18px}#results .resmark{font-size:32px}#results table.board{margin:6px 0}#results .row2 .btn{min-height:48px;padding:10px 12px}
+#results .panel{padding:14px 18px}#results .row2{position:sticky;bottom:-14px;z-index:3;background:linear-gradient(180deg,rgba(10,22,38,.92),#0a1626);margin:6px -18px -14px;padding:6px 18px 10px}/* F-T-002 (Dec 16 2026): MENU / NEXT EVENT stay on screen when a long championship board scrolls */#results .resmark{font-size:32px}#results table.board{margin:6px 0}#results .row2 .btn{min-height:48px;padding:10px 12px}
 .credit{text-align:center;font-size:11px;color:#9fb6cf;letter-spacing:2px;margin-top:12px}
 .uprow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .uprow .nm{flex:1;font-weight:700;font-size:14px;color:#e8eef5}
@@ -2366,7 +2366,7 @@ try{ rig.h.object.rotation.x=-(rig._lean||0); }catch(e){}
 // read 16 of 24 sunk on the run-only trim): a constant 0.065 m trim grounds every
 // clip, plus 0.03 m more while a run clip plays. G-393: +0.06 m in the SET crouch, +0.20 x lean (sprint lean drops the foot ~0.07 m). G-393 r1: the crouch-exit blend dips the rear foot ~0.04 m on the first run frame, so a 0.11 m hold covers the 0.3 s blend, and trim falls slow (never faster than the pose rises).
 if(this.startPhase==='set')rig._setHold=0.11;else if(this.startPhase==='marks')rig._setHold=0;else rig._setHold=Math.max(0,(rig._setHold||0)-(this._dt||1/60)*0.367);
-const trimT=0.065+((mode==='run'&&(speedFrac||0)>=0.04)?0.03:0)+(this.startPhase==='set'?0.06:(rig._setHold||0))+leanT*0.20;
+const trimT=0.065+((mode==='run'&&(speedFrac||0)>=0.04)?0.055:0)+/* Dec 16 2026 (never-g-393-p1): the sprint sole read 2.2 cm under the track at +0.03 - +0.025 more puts it on the track */(this.startPhase==='set'?0.06:(rig._setHold||0))+leanT*0.20;
 rig._trim=(rig._trim||0)+(trimT-(rig._trim||0))*Math.min(1,(this._dt||1/60)*(trimT>(rig._trim||0)?7.2:2.5));
 try{ rig.h.object.position.y=rig._trim; }catch(e){}
 const t2=clamp(ts,0.5,2.4);

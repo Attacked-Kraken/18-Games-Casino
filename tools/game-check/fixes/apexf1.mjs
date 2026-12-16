@@ -375,7 +375,10 @@ export default [
     id: 'game-starts-not-black',
     ask: 'Game does not start',
     async test(page, h) {
-      await h.press('#quickBtn');
+      /* Dec 16 2026: QUICK RACE opens the circuit and team screens first (since Nov), so walk the real way to the start */
+      await h.press('#quickBtn'); await h.wait(1200);
+      await h.press('#toTeamBtn'); await h.wait(1200);
+      await h.press('#startBtn');
       await h.wait(5000);
       const state = await h.eval(() => {
         const t = window.__test;
