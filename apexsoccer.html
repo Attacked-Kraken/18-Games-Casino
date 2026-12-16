@@ -777,6 +777,7 @@ function shapeTarget(p){ // the team's shape: full-size formation anchors, shift
   const bf=phase==='att'?0.65:phase==='def'?0.45:0.35;
   ax+=B.pos.x*bf; az+=B.pos.z*0.30;
   if(phase==='att') ax+=7*ad; else if(phase==='def') ax-=4*ad;
+  if(phase==='att'&&p.role==='FWD'){ const fx=B.pos.x+8*ad; ax=ad>0?Math.max(ax,fx):Math.min(ax,fx); } // Dec 16 2026: forwards join the attack - they run ahead of the ball into the box, never loiter behind it
   if(phase==='def'){ const lim=B.pos.x-ad*3; ax=ad>0?Math.min(ax,lim):Math.max(ax,lim); } // block sits goal-side of the ball
   return { x:clamp(ax,-50,50), z:clamp(az,-31,31) };
 }

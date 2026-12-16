@@ -76,9 +76,9 @@ export default [
         return true;
       });
       if (setup !== true) return setup;
-      // Dec 16 2026: the carrier is 17 m out and shoots at once; keep the Sharks attack going for 4 game-seconds so the check measures marking, not the keeper's save
+      // Dec 16 2026: the carrier is 17 m out and shoots at once; keep the Sharks attack going for 8 game-seconds (their forwards need ~7 s to arrive from midfield) so the check measures marking, not the keeper's save
       await h.eval(() => { const S = window.__sc, B = S.ball, G = S.G, c = S.teams[1].players[4];
-        for (let i = 0; i < 240; i++) { if (S.sim) S.sim(1 / 60); c.pos.set(-35, 0, 4); c.vel.set(0, 0, 0); B.pos.set(-35.8, 0.11, 4); B.vel.set(0, 0, 0); B.owner = c; B.intended = null; G.st = 'play'; c.thinkT = 0.3; }
+        for (let i = 0; i < 480; i++) { if (S.sim) S.sim(1 / 60); c.pos.set(-35, 0, 4); c.vel.set(0, 0, 0); B.pos.set(-35.8, 0.11, 4); B.vel.set(0, 0, 0); B.owner = c; B.intended = null; G.st = 'play'; c.thinkT = 0.3; }
         return true; }).catch(() => null);
       await h.wait(150);
       return h.eval(() => {
