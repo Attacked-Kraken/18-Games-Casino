@@ -1,0 +1,196 @@
+{
+ "game": "apexracer.html",
+ "name": "Exotic Racer Club",
+ "seconds": 60,
+ "gameSecondsReached": 21.8,
+ "wallSeconds": 1505,
+ "at": "2027-01-01T16:18:09.288Z",
+ "samples": 9385,
+ "video": "video.webm",
+ "frames": [
+  "t00.jpg",
+  "t20.jpg"
+ ],
+ "hook": {
+  "camera": true,
+  "speed": true
+ },
+ "camera": {
+  "distance": {
+   "min": 6.63,
+   "mean": 12.57,
+   "max": 34.23
+  },
+  "height": {
+   "min": 2.2,
+   "mean": 3.59,
+   "max": 17.45
+  },
+  "aimErrorDeg": {
+   "min": 1.82,
+   "mean": 8.14,
+   "max": 13.57
+  },
+  "followLagMetresPerMps": -0.018
+ },
+ "playerOnScreenPct": 100,
+ "speed": {
+  "min": 0,
+  "mean": 35.08,
+  "max": 87.24
+ },
+ "metresMoved": 255.4,
+ "moments": [
+  {
+   "at": 2.4,
+   "words": "#rd/#"
+  },
+  {
+   "at": 2.7,
+   "words": "#nd/#"
+  },
+  {
+   "at": 2.7,
+   "words": "#rd/#"
+  },
+  {
+   "at": 2.8,
+   "words": "#nd/#"
+  },
+  {
+   "at": 3,
+   "words": "#st/#"
+  },
+  {
+   "at": 3.1,
+   "words": "#nd/#"
+  },
+  {
+   "at": 3.1,
+   "words": "#st/#"
+  },
+  {
+   "at": 9.1,
+   "words": "#nd/#"
+  },
+  {
+   "at": 9.4,
+   "words": "#rd/#"
+  },
+  {
+   "at": 9.4,
+   "words": "#nd/#"
+  },
+  {
+   "at": 9.5,
+   "words": "#th/#"
+  },
+  {
+   "at": 10.6,
+   "words": "#nd/#"
+  },
+  {
+   "at": 10.8,
+   "words": "#st/#"
+  },
+  {
+   "at": 18.1,
+   "words": "#nd/#"
+  },
+  {
+   "at": 18.2,
+   "words": "#st/#"
+  },
+  {
+   "at": 18.8,
+   "words": "NEAR MISS! +NITRO"
+  },
+  {
+   "at": 19.9,
+   "words": "#nd/#"
+  },
+  {
+   "at": 20,
+   "words": "#th/#"
+  }
+ ],
+ "momentCount": 18,
+ "humanLog": {
+  "steer": 1852,
+  "brake": 0,
+  "nitro": 88,
+  "drift": 22,
+  "lapses": 585
+ },
+ "camDebug": [
+  {
+   "type": "OrthographicCamera",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "OrthographicCamera",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 72.44966272098978,
+   "aspect": 2.164102564102564,
+   "pos": [
+    -204.4,
+    2.4,
+    -155.5
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "OrthographicCamera",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 90,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  },
+  {
+   "type": "PerspectiveCamera",
+   "fov": 50,
+   "aspect": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "isRender": false,
+   "parent": null
+  }
+ ],
+ "endedWithResultWords": true,
+ "fpsAtEnd": 1,
+ "scriptErrors": []
+}
